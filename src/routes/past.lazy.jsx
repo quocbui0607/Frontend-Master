@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { createLazyFileRoute } from "@tanstack/react-router";
-import {getPastOrders, getPastOrder} from "../api/getPastOrders";
+import { getPastOrders, getPastOrder } from "../api/getPastOrders";
 import Modal from "../Modal";
 import ErrorBoundary from "../ErrorBoundary";
 
@@ -78,42 +78,44 @@ function PastOrdersRoute() {
           Next
         </button>
       </div>
-      {focusedOrder ? (
-        <Modal>
-          <h2>Order #{focusedOrder}</h2>
-          {!isLoadingPastOrder ? (
-            <table>
-              <thead>
-                <tr>
-                  <td>Image</td>
-                  <td>Name</td>
-                  <td>Size</td>
-                  <td>Quantity</td>
-                  <td>Price</td>
-                  <td>Total</td>
-                </tr>
-              </thead>
-              <tbody>
-                {pastOrderData.orderItems.map((pizza) => (
-                  <tr key={`${pizza.pizzaTypeId}_${pizza.size}`}>
-                    <td>
-                      <img src={pizza.image} alt={pizza.name} />
-                    </td>
-                    <td>{pizza.name}</td>
-                    <td>{pizza.size}</td>
-                    <td>{pizza.quantity}</td>
-                    <td>{intl.format(pizza.price)}</td>
-                    <td>{intl.format(pizza.total)}</td>
+      <div id="modal">
+        {focusedOrder ? (
+          <Modal>
+            <h2>Order #{focusedOrder}</h2>
+            {!isLoadingPastOrder ? (
+              <table>
+                <thead>
+                  <tr>
+                    <td>Image</td>
+                    <td>Name</td>
+                    <td>Size</td>
+                    <td>Quantity</td>
+                    <td>Price</td>
+                    <td>Total</td>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          ) : (
-            <p>Loading …</p>
-          )}
-          <button onClick={() => setFocusedOrder()}>Close</button>
-        </Modal>
-      ) : null}
+                </thead>
+                <tbody>
+                  {pastOrderData.orderItems.map((pizza) => (
+                    <tr key={`${pizza.pizzaTypeId}_${pizza.size}`}>
+                      <td>
+                        <img src={pizza.image} alt={pizza.name} />
+                      </td>
+                      <td>{pizza.name}</td>
+                      <td>{pizza.size}</td>
+                      <td>{pizza.quantity}</td>
+                      <td>{intl.format(pizza.price)}</td>
+                      <td>{intl.format(pizza.total)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            ) : (
+              <p>Loading …</p>
+            )}
+            <button onClick={() => setFocusedOrder()}>Close</button>
+          </Modal>
+        ) : null}
+      </div>
     </div>
   );
 }
