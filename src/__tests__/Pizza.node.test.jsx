@@ -22,5 +22,5 @@ test("to have default image if none is provided", async () => {
   );
 
   const img = screen.getByRole("img");
-  expect(img.src).not.toBeNull();
+  expect(img.src).not.toBeUndefined();
 });

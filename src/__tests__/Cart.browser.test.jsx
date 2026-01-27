@@ -1,14 +1,14 @@
 import { expect, test } from "vitest";
-import { render } from "@testing-library/react";
+import { render } from "vitest-browser-react";
 import Cart from "../Cart";
 
-test("snapshot with nothing in cart", () => {
-  const { asFragment } = render(<Cart cart={[]} />);
+test("snapshot with nothing in cart", async () => {
+  const { asFragment } = await render(<Cart cart={[]} />);
   expect(asFragment()).toMatchSnapshot();
 });
 
-test("snapshot with some stuff in cart", () => {
-  const { asFragment } = render(
+test("snapshot with some stuff in cart", async () => {
+  const { asFragment } = await render(
     <Cart
       cart={[
         {

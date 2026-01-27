@@ -3,12 +3,14 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
+    "coverage": "vitest --coverage",
     "build": "vite build",
     "dev": "vite",
     "format": "prettier --write \"src/**/*.{js,jsx}\"",
     "lint": "eslint",
     "preview": "vite preview",
-    "test": "vitest"
+    "test": "vitest",
+    "test:ui": "vitest --ui"
   },
   "keywords": [],
   "type": "module",
@@ -23,14 +25,19 @@
     "@testing-library/dom": "^10.4.1",
     "@testing-library/react": "^16.3.2",
     "@vitejs/plugin-react": "4.3.1",
+    "@vitest/browser": "^4.0.18",
+    "@vitest/browser-playwright": "^4.0.18",
+    "@vitest/coverage-v8": "^4.0.18",
     "eslint": "9.9.1",
     "eslint-config-prettier": "9.1.0",
     "eslint-plugin-react": "7.37.1",
     "globals": "15.9.0",
     "happy-dom": "^20.3.9",
+    "playwright": "^1.58.0",
     "prettier": "3.3.3",
     "vite": "^5.4.21",
     "vitest": "^4.0.18",
+    "vitest-browser-react": "^2.0.4",
     "vitest-fetch-mock": "^0.4.5"
   },
   "dependencies": {

@@ -1,4 +1,3 @@
-import { render } from "vitest-browser-react";
 import { expect, test } from "vitest";
 import Header from "../Header";
 import {
@@ -6,7 +5,8 @@ import {
   createRouter,
   createRootRoute,
 } from "@tanstack/react-router";
-import { CartContext } from "../contexts";
+import { CartContext } from "../context";
+import { render } from "vitest-browser-react";
 
 test("correctly renders a header with a zero cart count", async () => {
   const rootRoute = createRootRoute({
@@ -18,12 +18,14 @@ test("correctly renders a header with a zero cart count", async () => {
   });
 
   const router = createRouter({ routeTree: rootRoute });
-  const screen = render(<RouterProvider router={router}></RouterProvider>);
+  const { container } = await render(
+    <RouterProvider router={router}></RouterProvider>,
+  );
 
-  const itemsInCart = await screen.getByTestId("cart-number");
+  const itemsInCart = container.getElementsByClassName("nav-cart-number")[0];
 
-  await expect.element(itemsInCart).toBeInTheDocument();
-  await expect.element(itemsInCart).toHaveTextContent("0");
+  expect(itemsInCart).toBeInTheDocument();
+  expect(itemsInCart).toHaveTextContent("0");
 });
 
 test("correctly renders a header with a three cart count", async () => {
@@ -38,10 +40,12 @@ test("correctly renders a header with a three cart count", async () => {
   });
 
   const router = createRouter({ routeTree: rootRoute });
-  const screen = render(<RouterProvider router={router}></RouterProvider>);
+  const { container } = await render(
+    <RouterProvider router={router}></RouterProvider>,
+  );
 
-  const itemsInCart = await screen.getByTestId("cart-number");
+  const itemsInCart = container.getElementsByClassName("nav-cart-number")[0];
 
-  await expect.element(itemsInCart).toBeInTheDocument();
-  await expect.element(itemsInCart).toHaveTextContent("3");
+  expect(itemsInCart).toBeInTheDocument();
+  expect(itemsInCart).toHaveTextContent("3");
 });

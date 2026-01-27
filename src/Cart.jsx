@@ -1,4 +1,4 @@
-import { intl } from "./hooks/usePizzaOfTheDay";
+import { priceConverter } from "./hooks/useCurrency";
 
 function Cart({ cart, checkout }) {
   let total = 0;
@@ -18,7 +18,7 @@ function Cart({ cart, checkout }) {
           </li>
         ))}
       </ul>
-      <p>Total: {intl.format(total)}</p>
+      <p>Total: {priceConverter(total)}</p>
       <button onClick={checkout}>Checkout</button>
     </div>
   );
